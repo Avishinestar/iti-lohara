@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>प्रशिक्षणार्थी कॉर्नर | स्वामी रामानंद तीर्थ शासकीय औ. प्र. सं., लोहारा</title>
+  <link rel="icon" href="assets/iti-logo-png_seeklogo-352946.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="navHome"></a> <span>/</span> <span data-i18n="navTrainee"></span>
+        </nav>
+        <h2 class="page-title" data-i18n="traineeBannerTitle"></h2>
+        <p class="page-desc" data-i18n="traineeBannerDesc"></p>
+      </div>
+    </section>
+
+    <section class="section" data-tabs-root>
+      <div class="container">
+        <div class="tabs-bar" role="tablist" aria-label="Trainee Corner Sections">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="elearning" data-i18n="tabElearning"></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="timetables" data-i18n="tabTimetable"></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mahadbt" data-i18n="tabMahadbt"></button>
+        </div>
+
+        <!-- Tab 1: E-Learning & Study Material -->
+        <div class="tab-panel active" id="elearning" role="tabpanel">
+          <div class="card" style="background:linear-gradient(120deg, var(--navy) 0%, var(--navy-light) 100%);color:#FFFFFF;margin-bottom:1.5rem;border:2px solid var(--saffron);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+              <div>
+                <h3 style="margin:0 0 0.35rem;color:#FFFFFF;">📚 <span data-i18n="bharatSkillsBoxTitle"></span></h3>
+                <p style="margin:0;color:#E2E8F0;font-size:0.93rem;" data-i18n="bharatSkillsBoxDesc"></p>
+              </div>
+              <a class="btn btn-accent" href="https://bharatskills.gov.in/" target="_blank" rel="noopener noreferrer">bharatskills.gov.in ↗</a>
+            </div>
+          </div>
+
+          <h3 style="color:var(--navy);margin-top:0;" data-i18n="notesHeading"></h3>
+          <div class="grid-2" id="study-materials-list" style="margin-bottom:2rem;"></div>
+
+          <div class="card" style="border-top:4px solid var(--saffron);">
+            <h3 style="margin-top:0;color:var(--navy);">🖥️ <span data-i18n="cbtHeading"></span></h3>
+            <p style="color:var(--text-muted);" data-i18n="cbtDesc"></p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <button type="button" class="btn btn-primary" data-quiz-trade="copa">💻 <span data-i18n="startCopaQuiz"></span></button>
+              <button type="button" class="btn btn-primary" data-quiz-trade="wireman">⚡ <span data-i18n="startWiremanQuiz"></span></button>
+              <a class="btn btn-outline" href="https://nimimocktest.in/" target="_blank" rel="noopener noreferrer">🌐 <span data-i18n="openNimiBtn"></span> ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Exam Timetables -->
+        <div class="tab-panel" id="timetables" role="tabpanel">
+          <h3 style="color:var(--navy);margin-top:0;" data-i18n="timetableHeading"></h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:120px;" data-i18n="colTrade"></th>
+                  <th data-i18n="colTitle"></th>
+                  <th style="width:200px;" data-i18n="colTiming"></th>
+                  <th data-i18n="colNotes"></th>
+                </tr>
+              </thead>
+              <tbody id="timetable-table-body"></tbody>
+            </table>
+          </div>
+          <div class="alert alert-info" style="margin-top:1.25rem;">
+            <strong>Tip:</strong> Staff can upload new weekly/exam timetable PDFs or links directly from the <a href="admin.html"><strong>Admin Panel</strong></a>.
+          </div>
+        </div>
+
+        <!-- Tab 3: MahaDBT Scholarship Guides -->
+        <div class="tab-panel" id="mahadbt" role="tabpanel">
+          <div class="grid-2">
+            <div>
+              <h3 style="color:var(--navy);margin-top:0;" data-i18n="mahadbtTitle"></h3>
+              <ol class="step-list">
+                <li><strong>नोंदणी (New Applicant Registration):</strong> <code>mahadbt.maharashtra.gov.in</code> वर जाऊन आधार कार्डद्वारे नवीन नोंदणी करा / Register on MahaDBT using Aadhaar.</li>
+                <li><strong>प्रोफाइल पूर्ण करा (Complete Profile):</strong> वैयक्तिक माहिती, पत्ता, जात प्रवर्ग, उत्पन्न व शैक्षणिक तपशील अचूक भरा / Fill personal, income, caste & education details.</li>
+                <li><strong>अभ्यासक्रम निवडा (Current Course):</strong> <em>Vocational Training / ITI</em> — Swami Ramanand Teerth Govt. ITI Lohara (GR27000640) व तुमचा व्यवसाय (COPA / Wireman) निवडा.</li>
+                <li><strong>कागदपत्रे अपलोड करा (Upload Documents):</strong> सर्व मूळ कागदपत्रे स्पष्ट स्कॅन करून PDF/JPEG स्वरूपात अपलोड करा.</li>
+                <li><strong>अर्ज सबमिट व प्रिंट (Submit & Submit Hard Copy):</strong> अर्ज सबमिट केल्यानंतर प्रिंट काढून संस्थेच्या कार्यालयात जमा करा.</li>
+              </ol>
+              <a class="btn btn-accent" style="margin-top:0.75rem;" href="https://mahadbt.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">🎓 <span data-i18n="mahadbtOpenBtn"></span> ↗</a>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;color:var(--navy);">✅ <span data-i18n="mahadbtChecklistTitle"></span></h3>
+              <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;" data-i18n="mahadbtChecklistHint"></p>
+              <ul class="checklist">
+                <li><input type="checkbox" id="chk-aadhaar" data-check-id="aadhaar"><label for="chk-aadhaar">आधार कार्ड (मोबाईल नंबर लिंक असलेले) / Aadhaar Card (Linked with Mobile)</label></li>
+                <li><input type="checkbox" id="chk-bank" data-check-id="bank"><label for="chk-bank">बँक पासबुक (आधार सीडिंग / DBT Active) / Bank Passbook (DBT Linked)</label></li>
+                <li><input type="checkbox" id="chk-income" data-check-id="income"><label for="chk-income">उत्पन्नाचा दाखला (तहसीलदार) / Valid Income Certificate</label></li>
+                <li><input type="checkbox" id="chk-caste" data-check-id="caste"><label for="chk-caste">जात प्रमाणपत्र व वैधता (लागू असल्यास) / Caste Certificate (if applicable)</label></li>
+                <li><input type="checkbox" id="chk-domicile" data-check-id="domicile"><label for="chk-domicile">अधिवास प्रमाणपत्र / Maharashtra Domicile Certificate</label></li>
+                <li><input type="checkbox" id="chk-marksheet" data-check-id="marksheet"><label for="chk-marksheet">मागील परीक्षा गुणपत्रिका व शाळा सोडल्याचा दाखला / Marksheet & LC</label></li>
+                <li><input type="checkbox" id="chk-bonafide" data-check-id="bonafide"><label for="chk-bonafide">प्रवेश पावती / बोनाफाईड प्रमाणपत्र (ITI) / ITI Admission Receipt & Bonafide</label></li>
+                <li><input type="checkbox" id="chk-photo" data-check-id="photo"><label for="chk-photo">पासपोर्ट आकाराचा फोटो / Passport Size Photograph</label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

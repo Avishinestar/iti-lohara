@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>अॅडमिन पॅनेल (Admin Dashboard) | स्वामी रामानंद तीर्थ शासकीय औ. प्र. सं., लोहारा</title>
+  <link rel="icon" href="assets/iti-logo-png_seeklogo-352946.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="navHome"></a> <span>/</span> <span data-i18n="navAdmin"></span>
+        </nav>
+        <h2 class="page-title">⚙ Admin Panel — Content Management</h2>
+        <p class="page-desc">Static GitHub Pages compatible dashboard. Edit notices, timetables, PDFs, photo gallery, Principal's message, IMC &amp; statutory committees, then download <code>site-data.json</code> to publish permanently.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Login Gate -->
+        <div class="admin-login-wrap" id="admin-login-view">
+          <div class="card" style="border-top:4px solid var(--navy);">
+            <h3 style="margin-top:0;color:var(--navy);">🔒 Staff Login / कर्मचारी लॉगिन</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);">
+              Static client-side convenience gate for GitHub Pages. Enter the staff PIN to edit content locally.
+            </p>
+            <form id="admin-login-form">
+              <div class="form-group">
+                <label class="form-label" for="admin-pin-input">Admin PIN / पासवर्ड</label>
+                <input class="form-control" id="admin-pin-input" type="password" placeholder="Enter PIN" autocomplete="current-password" required>
+                <div class="form-error" id="admin-login-err">चुकीचा PIN / Incorrect PIN.</div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Admin Panel</button>
+            </form>
+            <div class="alert alert-warning" style="margin-bottom:0;font-size:0.82rem;">
+              <strong>Default Demo PIN:</strong> <code>iti2026</code><br>
+              To change it, edit <code>ADMIN_PIN</code> at the top of <code>js/admin.js</code>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard View (hidden until login) -->
+        <div id="admin-dashboard-view" style="display:none;">
+          <div class="admin-toolbar">
+            <div>
+              <strong style="color:var(--navy);font-size:1.05rem;">✓ Admin Mode Active</strong><br>
+              <span style="font-size:0.82rem;color:var(--text-muted);" id="admin-status-text">Ready to edit. Changes save to browser preview immediately.</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <button type="button" class="btn btn-success btn-sm" id="btn-download-json">⬇ Download Updated site-data.json</button>
+              <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;">
+                ⬆ Import JSON
+                <input type="file" id="input-import-json" accept="application/json,.json" hidden>
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-reset-data">↺ Reset to Default</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-admin-logout">Logout</button>
+            </div>
+          </div>
+
+          <div id="admin-toast"></div>
+
+          <!-- Dashboard Tabs -->
+          <div data-tabs-root>
+            <div class="tabs-bar" role="tablist">
+              <button type="button" class="tab-btn active" role="tab" data-tab="adm-notices">1. Notices, Timetables &amp; PDFs</button>
+              <button type="button" class="tab-btn" role="tab" data-tab="adm-gallery">2. Photo Gallery</button>
+              <button type="button" class="tab-btn" role="tab" data-tab="adm-content">3. Principal, IMC &amp; Statutory</button>
+              <button type="button" class="tab-btn" role="tab" data-tab="adm-publish">4. Publish to GitHub Guide</button>
+            </div>
+
+            <!-- Tab 1: Notices, Timetables & Study Materials -->
+            <div class="tab-panel active" id="adm-notices">
+              <!-- Notices -->
+              <div class="card" style="margin-bottom:1.5rem;">
+                <h3 style="margin-top:0;color:var(--navy);">📢 Manage Notices (Ticker &amp; Home Board)</h3>
+                <form id="form-add-notice" style="margin-bottom:1.25rem;padding:1rem;background:var(--surface-alt);border-radius:var(--radius-md);border:1px solid var(--border);">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Title (Marathi) *</label>
+                      <input class="form-control" name="titleMr" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Title (English) *</label>
+                      <input class="form-control" name="titleEn" required>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Date</label>
+                      <input class="form-control" name="date" type="date" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Category</label>
+                      <select class="form-control" name="category">
+                        <option>Admission</option>
+                        <option>Scholarship</option>
+                        <option>Exam</option>
+                        <option>Placement</option>
+                        <option>General</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Link URL or Google Drive PDF (optional)</label>
+                      <input class="form-control" name="url" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">OR Upload Small PDF (&lt; 1 MB, optional)</label>
+                      <input class="form-control" name="pdfFile" type="file" accept="application/pdf">
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+                    <label style="display:flex;align-items:center;gap:0.4rem;font-weight:600;cursor:pointer;">
+                      <input type="checkbox" name="isNew" checked> Show "NEW" badge
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-sm">+ Add Notice</button>
+                  </div>
+                </form>
+                <div id="admin-notices-list"></div>
+              </div>
+
+              <!-- Exam Timetables -->
+              <div class="card" style="margin-bottom:1.5rem;">
+                <h3 style="margin-top:0;color:var(--navy);">📅 Manage Exam / Weekly Timetables</h3>
+                <form id="form-add-timetable" style="margin-bottom:1.25rem;padding:1rem;background:var(--surface-alt);border-radius:var(--radius-md);border:1px solid var(--border);">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Title (Marathi) *</label>
+                      <input class="form-control" name="titleMr" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Title (English) *</label>
+                      <input class="form-control" name="titleEn" required>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Trade</label>
+                      <select class="form-control" name="trade">
+                        <option>COPA</option>
+                        <option>Wireman</option>
+                        <option>All</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Timing / Schedule</label>
+                      <input class="form-control" name="timing" placeholder="09:30 AM – 05:00 PM">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">PDF URL (optional)</label>
+                      <input class="form-control" name="url" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">OR Upload PDF (&lt; 1 MB, optional)</label>
+                      <input class="form-control" name="pdfFile" type="file" accept="application/pdf">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Notes (Marathi)</label>
+                      <input class="form-control" name="notesMr">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Notes (English)</label>
+                      <input class="form-control" name="notesEn">
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">+ Add Timetable</button>
+                </form>
+                <div id="admin-timetables-list"></div>
+              </div>
+
+              <!-- Study Materials -->
+              <div class="card">
+                <h3 style="margin-top:0;color:var(--navy);">📚 Manage Study Materials / Trade Notes</h3>
+                <form id="form-add-study" style="margin-bottom:1.25rem;padding:1rem;background:var(--surface-alt);border-radius:var(--radius-md);border:1px solid var(--border);">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Title (Marathi) *</label>
+                      <input class="form-control" name="titleMr" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Title (English) *</label>
+                      <input class="form-control" name="titleEn" required>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Trade</label>
+                      <select class="form-control" name="trade">
+                        <option>COPA</option>
+                        <option>Wireman</option>
+                        <option>All</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Type</label>
+                      <select class="form-control" name="type">
+                        <option>PDF Notes</option>
+                        <option>Portal</option>
+                        <option>Mock Test</option>
+                        <option>Syllabus</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Material URL</label>
+                      <input class="form-control" name="url" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">OR Upload PDF (&lt; 1 MB)</label>
+                      <input class="form-control" name="pdfFile" type="file" accept="application/pdf">
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">+ Add Study Material</button>
+                </form>
+                <div id="admin-study-list"></div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Photo Gallery Manager -->
+            <div class="tab-panel" id="adm-gallery">
+              <div class="card">
+                <h3 style="margin-top:0;color:var(--navy);">🖼️ Upload / Manage Gallery Photos</h3>
+                <form id="form-add-photo" style="margin-bottom:1.25rem;padding:1rem;background:var(--surface-alt);border-radius:var(--radius-md);border:1px solid var(--border);">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Caption (Marathi) *</label>
+                      <input class="form-control" name="captionMr" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Caption (English) *</label>
+                      <input class="form-control" name="captionEn" required>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Category</label>
+                      <select class="form-control" name="category">
+                        <option value="campus">Campus</option>
+                        <option value="workshops">Workshops</option>
+                        <option value="events">Events</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Upload Image File (auto-resized for web)</label>
+                      <input class="form-control" id="photo-file-input" name="photoFile" type="file" accept="image/*">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">OR Image Path / URL (e.g. <code>assets/new-event.jpg</code>)</label>
+                    <input class="form-control" name="srcUrl" placeholder="assets/... or https://...">
+                  </div>
+                  <div id="photo-preview-wrap" style="display:none;margin-bottom:0.85rem;">
+                    <img id="photo-preview-img" src="" alt="Preview" style="max-height:160px;border-radius:var(--radius-sm);border:1px solid var(--border);">
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">+ Add Photo to Gallery</button>
+                </form>
+                <div id="admin-gallery-list"></div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Principal, IMC & Statutory Updater -->
+            <div class="tab-panel" id="adm-content">
+              <div class="card" style="margin-bottom:1.5rem;">
+                <h3 style="margin-top:0;color:var(--navy);">🎓 Principal's Message &amp; Details</h3>
+                <form id="form-principal">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Name (Marathi)</label>
+                      <input class="form-control" name="nameMr" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Name (English)</label>
+                      <input class="form-control" name="nameEn" required>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Designation (Marathi)</label>
+                      <input class="form-control" name="designationMr">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Phone</label>
+                      <input class="form-control" name="phone">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Message (Marathi)</label>
+                    <textarea class="form-control" name="messageMr" rows="4"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Message (English)</label>
+                    <textarea class="form-control" name="messageEn" rows="4"></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">💾 Save Principal's Message</button>
+                </form>
+              </div>
+
+              <div class="card" style="margin-bottom:1.5rem;">
+                <h3 style="margin-top:0;color:var(--navy);">🏛️ IMC Committee Members</h3>
+                <form id="form-add-imc" style="margin-bottom:1rem;padding:1rem;background:var(--surface-alt);border-radius:var(--radius-md);border:1px solid var(--border);">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Name (Marathi) *</label>
+                      <input class="form-control" name="nameMr" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Name (English) *</label>
+                      <input class="form-control" name="nameEn" required>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Designation &amp; Org (Marathi) *</label>
+                      <input class="form-control" name="roleMr" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Designation &amp; Org (English) *</label>
+                      <input class="form-control" name="roleEn" required>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Contact / Mobile</label>
+                      <input class="form-control" name="contact">
+                    </div>
+                    <div class="form-group" style="display:flex;align-items:flex-end;">
+                      <button type="submit" class="btn btn-primary btn-sm">+ Add IMC Member</button>
+                    </div>
+                  </div>
+                </form>
+                <div id="admin-imc-list"></div>
+              </div>
+
+              <div class="card">
+                <h3 style="margin-top:0;color:var(--navy);">⚖️ Statutory Committees (RTI / Anti-Ragging / ICC)</h3>
+                <form id="form-add-statutory" style="margin-bottom:1rem;padding:1rem;background:var(--surface-alt);border-radius:var(--radius-md);border:1px solid var(--border);">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Committee</label>
+                      <select class="form-control" name="committee">
+                        <option value="rti">RTI (PIO / FAA)</option>
+                        <option value="antiRagging">Anti-Ragging Committee</option>
+                        <option value="icc">Internal Complaints Committee (ICC)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Contact</label>
+                      <input class="form-control" name="contact" placeholder="Phone / Email">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Name (Marathi) *</label>
+                      <input class="form-control" name="nameMr" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Name (English) *</label>
+                      <input class="form-control" name="nameEn" required>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">Role (Marathi) *</label>
+                      <input class="form-control" name="roleMr" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Role (English) *</label>
+                      <input class="form-control" name="roleEn" required>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">+ Add Committee Member</button>
+                </form>
+                <div id="admin-statutory-list"></div>
+              </div>
+            </div>
+
+            <!-- Tab 4: GitHub Pages Publishing Instructions -->
+            <div class="tab-panel" id="adm-publish">
+              <div class="card">
+                <h3 style="margin-top:0;color:var(--navy);">🚀 How to Publish Updates Permanently on GitHub Pages</h3>
+                <p>Because GitHub Pages hosts static HTML/CSS/JS files with no backend database, your edits are previewed immediately in this browser using <code>localStorage</code>. Follow these 4 easy steps to publish them for all visitors:</p>
+                <ol class="step-list">
+                  <li>Make all your changes in Tabs 1–3 (notices, timetables, study material, gallery photos, Principal's message, IMC, or statutory committees).</li>
+                  <li>Click the green <strong>"⬇ Download Updated site-data.json"</strong> button in the toolbar above.</li>
+                  <li>Open your GitHub repository → navigate to <code>data/site-data.json</code> → click <strong>Add file → Upload files</strong> (or edit/replace) and upload the downloaded <code>site-data.json</code>.</li>
+                  <li>Commit the change to the <code>main</code> branch. GitHub Pages will automatically refresh the live website within 1–2 minutes!</li>
+                </ol>
+                <div class="alert alert-info" style="margin-bottom:0;">
+                  <strong>Best Practice for Large PDFs &amp; Photos:</strong> For large PDFs (>1 MB), upload them to Google Drive (set viewing to <em>Anyone with the link</em>) or commit them to a <code>docs/</code> folder in GitHub and paste the link here instead of embedding huge base64 files inside <code>site-data.json</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

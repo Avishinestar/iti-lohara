@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>छायाचित्र गॅलरी | स्वामी रामानंद तीर्थ शासकीय औ. प्र. सं., लोहारा</title>
+  <link rel="icon" href="assets/iti-logo-png_seeklogo-352946.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="navHome"></a> <span>/</span> <span data-i18n="navGallery"></span>
+        </nav>
+        <h2 class="page-title" data-i18n="galleryBannerTitle"></h2>
+        <p class="page-desc" data-i18n="galleryBannerDesc"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="group" aria-label="Filter gallery photos">
+          <button type="button" class="filter-btn active" data-gallery-filter="all" data-i18n="filterAll"></button>
+          <button type="button" class="filter-btn" data-gallery-filter="campus" data-i18n="filterCampus"></button>
+          <button type="button" class="filter-btn" data-gallery-filter="workshops" data-i18n="filterWorkshops"></button>
+          <button type="button" class="filter-btn" data-gallery-filter="events" data-i18n="filterEvents"></button>
+        </div>
+
+        <p style="text-align:center;font-size:0.86rem;color:var(--text-muted);margin-top:0;" data-i18n="lightboxHint"></p>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <div class="modal-box lightbox-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="lb-count">1 / 4</h2>
+        <button type="button" class="modal-close" id="lb-close" aria-label="Close lightbox">×</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+        <img class="lightbox-img" id="lb-img" src="" alt="">
+        <button type="button" class="lightbox-nav lightbox-next" id="lb-next" aria-label="Next photo">›</button>
+      </div>
+      <div class="lightbox-footer">
+        <span id="lb-caption"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

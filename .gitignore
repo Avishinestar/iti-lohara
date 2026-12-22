@@ -1,0 +1,8 @@
+# Ignore raw unoptimized source photos folder (optimized versions are in assets/)
+asset/
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>प्लेसमेंट, माजी विद्यार्थी व रोजगार मेळावा | स्वामी रामानंद तीर्थ शासकीय औ. प्र. सं., लोहारा</title>
+  <link rel="icon" href="assets/iti-logo-png_seeklogo-352946.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="navHome"></a> <span>/</span> <span data-i18n="navPlacement"></span>
+        </nav>
+        <h2 class="page-title" data-i18n="placementBannerTitle"></h2>
+        <p class="page-desc" data-i18n="placementBannerDesc"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="alert alert-info" style="margin-top:0;margin-bottom:1.75rem;" data-i18n="mailtoNote"></div>
+
+        <div class="grid-2">
+          <!-- Alumni Registration Form -->
+          <div class="card" style="border-top:4px solid var(--navy);">
+            <h3 style="margin-top:0;color:var(--navy);">🎓 <span data-i18n="alumniFormTitle"></span></h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);" data-i18n="alumniFormDesc"></p>
+
+            <form id="alumni-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="al-name"><span data-i18n="lblFullName"></span> <span class="req">*</span></label>
+                <input class="form-control" id="al-name" name="name" type="text" required>
+                <div class="form-error">कृपया पूर्ण नाव प्रविष्ट करा / Please enter full name.</div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="al-trade"><span data-i18n="lblTrade"></span> <span class="req">*</span></label>
+                  <select class="form-control" id="al-trade" name="trade" required>
+                    <option value="">-- निवडा / Select --</option>
+                    <option value="COPA">COPA</option>
+                    <option value="Wireman">Wireman (तारतंत्री)</option>
+                  </select>
+                  <div class="form-error">कृपया व्यवसाय निवडा / Please select a trade.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="al-year"><span data-i18n="lblPassYear"></span> <span class="req">*</span></label>
+                  <input class="form-control" id="al-year" name="passYear" type="number" min="1980" max="2030" placeholder="2025" required>
+                  <div class="form-error">कृपया उत्तीर्ण वर्ष टाका / Please enter valid year.</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="al-company"><span data-i18n="lblCompanyCurrent"></span> <span class="req">*</span></label>
+                <input class="form-control" id="al-company" name="company" type="text" required>
+                <div class="form-error">कृपया कंपनी किंवा स्वयंरोजगार तपशील टाका / Required field.</div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="al-phone"><span data-i18n="lblPhone"></span> <span class="req">*</span></label>
+                  <input class="form-control" id="al-phone" name="phone" type="tel" data-validate="phone" required>
+                  <div class="form-error">कृपया १० अंकी संपर्क क्रमांक टाका / Enter valid 10-digit phone.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="al-email"><span data-i18n="lblEmail"></span> <span class="req">*</span></label>
+                  <input class="form-control" id="al-email" name="email" type="email" required>
+                  <div class="form-error">कृपया वैध ईमेल टाका / Enter valid email address.</div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+                <button type="submit" class="btn btn-primary">✉ <span data-i18n="btnSubmitMailto"></span></button>
+                <button type="button" class="btn btn-outline btn-sm" data-copy-form>📋 <span data-i18n="btnCopyDetails"></span></button>
+              </div>
+              <div id="alumni-status"></div>
+            </form>
+          </div>
+
+          <!-- Industry / Recruiter Enquiry Form -->
+          <div class="card" style="border-top:4px solid var(--saffron);">
+            <h3 style="margin-top:0;color:var(--navy);">🏢 <span data-i18n="recruiterFormTitle"></span></h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);" data-i18n="recruiterFormDesc"></p>
+
+            <form id="recruiter-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="rec-company"><span data-i18n="lblCompanyName"></span> <span class="req">*</span></label>
+                <input class="form-control" id="rec-company" name="companyName" type="text" required>
+                <div class="form-error">कृपया कंपनीचे नाव टाका / Please enter company name.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="rec-hr"><span data-i18n="lblHrContact"></span> <span class="req">*</span></label>
+                <input class="form-control" id="rec-hr" name="hrContact" type="text" required>
+                <div class="form-error">कृपया HR संपर्क माहिती टाका / Please enter HR contact details.</div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="rec-trade"><span data-i18n="lblReqTrade"></span> <span class="req">*</span></label>
+                  <select class="form-control" id="rec-trade" name="reqTrade" required>
+                    <option value="">-- निवडा / Select --</option>
+                    <option value="COPA">COPA</option>
+                    <option value="Wireman">Wireman (तारतंत्री)</option>
+                    <option value="Both (COPA & Wireman)" data-i18n="optBothTrades">Both (COPA & Wireman)</option>
+                  </select>
+                  <div class="form-error">कृपया आवश्यक व्यवसाय निवडा / Please select required trade.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="rec-vac"><span data-i18n="lblVacancies"></span> <span class="req">*</span></label>
+                  <input class="form-control" id="rec-vac" name="vacancies" type="number" min="1" required>
+                  <div class="form-error">कृपया रिक्त पदांची संख्या टाका / Enter number of vacancies.</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="rec-date"><span data-i18n="lblProposedDate"></span> <span class="req">*</span></label>
+                <input class="form-control" id="rec-date" name="proposedDate" type="date" required>
+                <div class="form-error">कृपया प्रस्तावित तारीख निवडा / Please select proposed date.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="rec-notes" data-i18n="lblMessage"></label>
+                <textarea class="form-control" id="rec-notes" name="notes"></textarea>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+                <button type="submit" class="btn btn-accent">✉ <span data-i18n="btnSubmitMailto"></span></button>
+                <button type="button" class="btn btn-outline btn-sm" data-copy-form>📋 <span data-i18n="btnCopyDetails"></span></button>
+              </div>
+              <div id="recruiter-status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
