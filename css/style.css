@@ -991,6 +991,46 @@ body.high-contrast .preview-banner {
   justify-content: space-between;
 }
 
+.principal-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.principal-avatar {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  flex-shrink: 0;
+  border: 3px solid var(--saffron);
+  box-shadow: 0 0 0 3px var(--navy), var(--shadow-md);
+  background: var(--surface-alt);
+}
+
+body.high-contrast .principal-avatar {
+  border-color: #FFD400;
+  box-shadow: 0 0 0 3px #000000;
+}
+
+.principal-head-meta {
+  min-width: 0;
+}
+
+.principal-head-name {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 1.05rem;
+  margin-top: 0.2rem;
+}
+
+.principal-head-role {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
 .principal-quote {
   margin: 0.75rem 0 1rem;
   color: var(--text);

@@ -8,11 +8,12 @@
     "lastUpdated": "2026-12-24"
   },
   "principal": {
-    "nameMr": "श्री. एस. एस. उडावशिवे",
-    "nameEn": "Shri S. S. Udavshive",
-    "designationMr": "प्राचार्य तथा सदस्य सचिव, IMC",
-    "designationEn": "Principal & Member Secretary, IMC",
+    "nameMr": "श्री. बिरादार एम. एस.",
+    "nameEn": "Shri. Biradar M.S.",
+    "designationMr": "प्राचार्य, शासकीय औ. प्र. सं., लोहारा, जि. धाराशिव",
+    "designationEn": "Principal, Govt. I.T.I. Lohara, Dist. Dharashiv",
     "phone": "7709283602",
+    "photo": "assets/principal-biradar.jpg",
     "messageMr": "स्वामी रामानंद तीर्थ शासकीय औद्योगिक प्रशिक्षण संस्था, लोहारा येथे आपले मनःपूर्वक स्वागत आहे. ग्रामीण व परिसरातील युवकांना दर्जेदार, कौशल्यपूर्ण आणि उद्योग-केंद्रित तांत्रिक प्रशिक्षण देऊन त्यांना स्वावलंबी व रोजगारक्षम बनविणे हे आमचे प्रमुख ध्येय आहे. NCVT संलग्न कोपा (COPA) आणि तारतंत्री (Wireman) या व्यवसायांमार्फत आम्ही प्रशिक्षणार्थींना आधुनिक प्रयोगशाळा, प्रत्यक्ष कार्यशाळा सराव आणि रोजगाराच्या संधी उपलब्ध करून देतो. सर्व प्रशिक्षणार्थींनी शिस्त, कौशल्य आणि नैतिक मूल्यांच्या बळावर उज्ज्वल भविष्य घडवावे, हीच सदिच्छा.",
     "messageEn": "A warm welcome to Swami Ramanand Teerth Government Industrial Training Institute, Lohara. Our primary mission is to empower rural and local youth with quality, industry-oriented technical training so they become self-reliant and employable. Through our NCVT-affiliated COPA and Wireman trades, we provide modern computer lab facilities, hands-on workshop practice, and placement guidance. I encourage every trainee to build a bright future through discipline, continuous skill development, and strong ethical values."
   },
@@ -134,8 +135,8 @@
     },
     {
       "id": "imc-2",
-      "nameMr": "प्राचार्य — श्री. एस. एस. उडावशिवे",
-      "nameEn": "Principal — Shri S. S. Udavshive",
+      "nameMr": "प्राचार्य — श्री. बिरादार एम. एस.",
+      "nameEn": "Principal — Shri. Biradar M.S.",
       "roleMr": "सदस्य सचिव तथा प्राचार्य, शासकीय औ. प्र. सं. लोहारा",
       "roleEn": "Member Secretary & Principal, Govt. ITI Lohara",
       "contact": "7709283602"
@@ -193,15 +194,15 @@
       {
         "roleMr": "प्रथम अपीलीय अधिकारी (FAA)",
         "roleEn": "First Appellate Authority (FAA)",
-        "nameMr": "प्राचार्य — श्री. एस. एस. उडावशिवे, शा. औ. प्र. सं. लोहारा",
-        "nameEn": "Principal — Shri S. S. Udavshive, Govt. ITI Lohara",
+        "nameMr": "प्राचार्य — श्री. बिरादार एम. एस., शा. औ. प्र. सं. लोहारा",
+        "nameEn": "Principal — Shri. Biradar M.S., Govt. ITI Lohara",
         "contact": "7709283602 | iti.lohara@yahoo.in"
       }
     ],
     "antiRagging": [
       {
-        "nameMr": "श्री. एस. एस. उडावशिवे (प्राचार्य)",
-        "nameEn": "Shri S. S. Udavshive (Principal)",
+        "nameMr": "श्री. बिरादार एम. एस. (प्राचार्य)",
+        "nameEn": "Shri. Biradar M.S. (Principal)",
         "roleMr": "अध्यक्ष, रॅगिंग विरोधी समिती",
         "roleEn": "Chairperson, Anti-Ragging Committee",
         "contact": "7709283602"
@@ -230,8 +231,8 @@
         "contact": "iti.lohara@yahoo.in"
       },
       {
-        "nameMr": "श्री. एस. एस. उडावशिवे (प्राचार्य)",
-        "nameEn": "Shri S. S. Udavshive (Principal)",
+        "nameMr": "श्री. बिरादार एम. एस. (प्राचार्य)",
+        "nameEn": "Shri. Biradar M.S. (Principal)",
         "roleMr": "संस्था प्रमुख / समन्वयक",
         "roleEn": "Head of Institute / Coordinator",
         "contact": "7709283602"

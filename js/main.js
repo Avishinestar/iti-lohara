@@ -463,14 +463,24 @@
     const pMsg = document.getElementById("principal-message");
     const pName = document.getElementById("principal-name");
     const pRole = document.getElementById("principal-role");
-    if (pMsg && siteData.principal) {
-      pMsg.textContent = localize(siteData.principal, "message");
-    }
-    if (pName && siteData.principal) {
-      pName.textContent = localize(siteData.principal, "name");
-    }
-    if (pRole && siteData.principal) {
-      pRole.textContent = localize(siteData.principal, "designation") + " | Mob: " + (siteData.principal.phone || "7709283602");
+    const pNameTop = document.getElementById("principal-name-top");
+    const pRoleTop = document.getElementById("principal-role-top");
+    const pPhoto = document.getElementById("principal-photo");
+    if (siteData.principal) {
+      const displayName = localize(siteData.principal, "name");
+      const displayRole = localize(siteData.principal, "designation");
+      const roleWithPhone = siteData.principal.phone
+        ? `${displayRole} | Mob: ${siteData.principal.phone}`
+        : displayRole;
+      if (pMsg) pMsg.textContent = localize(siteData.principal, "message");
+      if (pName) pName.textContent = displayName;
+      if (pRole) pRole.textContent = roleWithPhone;
+      if (pNameTop) pNameTop.textContent = displayName;
+      if (pRoleTop) pRoleTop.textContent = displayRole;
+      if (pPhoto && siteData.principal.photo) {
+        pPhoto.src = siteData.principal.photo;
+        pPhoto.alt = `${displayName} — ${displayRole}`;
+      }
     }
 
     // 3. Home Notices List
