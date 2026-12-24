@@ -159,16 +159,24 @@
               ☰ ${escapeHtml(t("menu"))}
             </button>
             <ul class="nav-list" id="primary-nav-list">
-              <li><a class="nav-link ${page === "index.html" ? "active" : ""}" href="index.html">${escapeHtml(t("navHome"))}</a></li>
-              <li><a class="nav-link ${page === "about.html" ? "active" : ""}" href="about.html">${escapeHtml(t("navAbout"))}</a></li>
-              <li><a class="nav-link ${page === "trades.html" ? "active" : ""}" href="trades.html">${escapeHtml(t("navTrades"))}</a></li>
-              <li><a class="nav-link nav-link-admission" href="https://admission.dvet.gov.in/" target="_blank" rel="noopener noreferrer">${escapeHtml(t("navAdmissions"))} ↗</a></li>
-              <li><a class="nav-link ${page === "trainee-corner.html" ? "active" : ""}" href="trainee-corner.html">${escapeHtml(t("navTrainee"))}</a></li>
-              <li><a class="nav-link ${page === "placement.html" ? "active" : ""}" href="placement.html">${escapeHtml(t("navPlacement"))}</a></li>
-              <li><a class="nav-link ${page === "statutory.html" ? "active" : ""}" href="statutory.html">${escapeHtml(t("navStatutory"))}</a></li>
-              <li><a class="nav-link ${page === "gallery.html" ? "active" : ""}" href="gallery.html">${escapeHtml(t("navGallery"))}</a></li>
-              <li><a class="nav-link ${page === "contact.html" ? "active" : ""}" href="contact.html">${escapeHtml(t("navContact"))}</a></li>
-              <li><a class="nav-link ${page === "admin.html" ? "active" : ""}" href="admin.html">⚙ ${escapeHtml(t("navAdmin"))}</a></li>
+              <li class="nav-item"><a class="nav-link ${page === "index.html" ? "active" : ""}" href="index.html">${escapeHtml(t("navHome"))}</a></li>
+              <li class="nav-item"><a class="nav-link ${page === "about.html" ? "active" : ""}" href="about.html">${escapeHtml(t("navAbout"))}</a></li>
+              <li class="nav-item has-dropdown">
+                <a class="nav-link ${(page === "trades.html" || page === "copa.html" || page === "wireman.html") ? "active" : ""}" href="trades.html" aria-haspopup="true">
+                  ${escapeHtml(t("navTrades"))} <span class="dropdown-caret" aria-hidden="true">▾</span>
+                </a>
+                <ul class="nav-dropdown" aria-label="Trades Submenu">
+                  <li><a class="${page === "copa.html" ? "active" : ""}" href="copa.html"><span>💻 ${escapeHtml(t("navCopa"))}</span><small>1 Yr • 10th</small></a></li>
+                  <li><a class="${page === "wireman.html" ? "active" : ""}" href="wireman.html"><span>⚡ ${escapeHtml(t("navWireman"))}</span><small>2 Yrs • 8th</small></a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link nav-link-admission" href="https://admission.dvet.gov.in/" target="_blank" rel="noopener noreferrer">${escapeHtml(t("navAdmissions"))} ↗</a></li>
+              <li class="nav-item"><a class="nav-link ${page === "trainee-corner.html" ? "active" : ""}" href="trainee-corner.html">${escapeHtml(t("navTrainee"))}</a></li>
+              <li class="nav-item"><a class="nav-link ${page === "placement.html" ? "active" : ""}" href="placement.html">${escapeHtml(t("navPlacement"))}</a></li>
+              <li class="nav-item"><a class="nav-link ${page === "statutory.html" ? "active" : ""}" href="statutory.html">${escapeHtml(t("navStatutory"))}</a></li>
+              <li class="nav-item"><a class="nav-link ${page === "gallery.html" ? "active" : ""}" href="gallery.html">${escapeHtml(t("navGallery"))}</a></li>
+              <li class="nav-item"><a class="nav-link ${page === "contact.html" ? "active" : ""}" href="contact.html">${escapeHtml(t("navContact"))}</a></li>
+              <li class="nav-item"><a class="nav-link ${page === "admin.html" ? "active" : ""}" href="admin.html">⚙ ${escapeHtml(t("navAdmin"))}</a></li>
             </ul>
           </div>
         </nav>
