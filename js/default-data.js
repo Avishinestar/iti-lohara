@@ -7,7 +7,7 @@ window.DEFAULT_SITE_DATA = {
     "itiCode": "GR27000640",
     "pin": "413608",
     "email": "iti.lohara@yahoo.in",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-24"
   },
   "principal": {
     "nameMr": "श्री. एस. एस. उडावशिवे",
@@ -275,6 +275,27 @@ window.DEFAULT_SITE_DATA = {
       "category": "campus",
       "captionMr": "संस्था परिसर मैदान व ओपन जिम सुविधा",
       "captionEn": "Campus Ground & Open Gym Facility"
+    },
+    {
+      "id": "g-5",
+      "src": "assets/copa-lab-wide.jpg",
+      "category": "workshops",
+      "captionMr": "कोपा (COPA) संगणक प्रयोगशाळा व प्रत्यक्ष सराव सत्र",
+      "captionEn": "COPA Computer Lab & Practical Training Session"
+    },
+    {
+      "id": "g-6",
+      "src": "assets/copa-lab-guidance.jpg",
+      "category": "workshops",
+      "captionMr": "कोपा (COPA) प्रयोगशाळेत प्रशिक्षकांचे मार्गदर्शन",
+      "captionEn": "Instructor Guiding COPA Trainees in Computer Lab"
+    },
+    {
+      "id": "g-7",
+      "src": "assets/copa-digital-library.jpg",
+      "category": "workshops",
+      "captionMr": "कोपा (COPA) डिजिटल लायब्ररी व संगणक हार्डवेअर तक्ता",
+      "captionEn": "COPA Digital Library & PC Motherboard Learning Chart"
     }
   ]
 };
