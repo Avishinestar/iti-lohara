@@ -14,7 +14,7 @@ window.DEFAULT_SITE_DATA = {
     "nameEn": "Shri. Biradar M.S.",
     "designationMr": "प्राचार्य, शासकीय औ. प्र. सं., लोहारा, जि. धाराशिव",
     "designationEn": "Principal, Govt. I.T.I. Lohara, Dist. Dharashiv",
-    "phone": "7709283602",
+    "phone": "",
     "photo": "assets/principal-biradar.jpg",
     "messageMr": "स्वामी रामानंद तीर्थ शासकीय औद्योगिक प्रशिक्षण संस्था, लोहारा येथे आपले मनःपूर्वक स्वागत आहे. ग्रामीण व परिसरातील युवकांना दर्जेदार, कौशल्यपूर्ण आणि उद्योग-केंद्रित तांत्रिक प्रशिक्षण देऊन त्यांना स्वावलंबी व रोजगारक्षम बनविणे हे आमचे प्रमुख ध्येय आहे. NCVT संलग्न कोपा (COPA) आणि तारतंत्री (Wireman) या व्यवसायांमार्फत आम्ही प्रशिक्षणार्थींना आधुनिक प्रयोगशाळा, प्रत्यक्ष कार्यशाळा सराव आणि रोजगाराच्या संधी उपलब्ध करून देतो. सर्व प्रशिक्षणार्थींनी शिस्त, कौशल्य आणि नैतिक मूल्यांच्या बळावर उज्ज्वल भविष्य घडवावे, हीच सदिच्छा.",
     "messageEn": "A warm welcome to Swami Ramanand Teerth Government Industrial Training Institute, Lohara. Our primary mission is to empower rural and local youth with quality, industry-oriented technical training so they become self-reliant and employable. Through our NCVT-affiliated COPA and Wireman trades, we provide modern computer lab facilities, hands-on workshop practice, and placement guidance. I encourage every trainee to build a bright future through discipline, continuous skill development, and strong ethical values."
@@ -133,7 +133,7 @@ window.DEFAULT_SITE_DATA = {
       "nameEn": "Shri N. Rajeshwar Reddy",
       "roleMr": "अध्यक्ष (Chairman), Executive Director, Balaji Amines Limited, Tamalwadi, Tal. Tuljapur, Dist. Dharashiv",
       "roleEn": "Chairman, Executive Director, Balaji Amines Limited, Tamalwadi, Tal. Tuljapur, Dist. Dharashiv",
-      "contact": "9822011232"
+      "contact": "—"
     },
     {
       "id": "imc-2",
@@ -141,7 +141,7 @@ window.DEFAULT_SITE_DATA = {
       "nameEn": "Principal — Shri. Biradar M.S.",
       "roleMr": "सदस्य सचिव तथा प्राचार्य, शासकीय औ. प्र. सं. लोहारा",
       "roleEn": "Member Secretary & Principal, Govt. ITI Lohara",
-      "contact": "7709283602"
+      "contact": "iti.lohara@yahoo.in"
     },
     {
       "id": "imc-3",
@@ -149,7 +149,7 @@ window.DEFAULT_SITE_DATA = {
       "nameEn": "Shri Sanjay Pathak",
       "roleMr": "कार्यकारी संचालक, मे. धायगुडे स्पिनींग मिल्स, इटकळ, ता. तुळजापूर",
       "roleEn": "Executive Director, M/s Dhaygude Spinning Mills, Itkal, Tal. Tuljapur",
-      "contact": "9420488861"
+      "contact": "—"
     },
     {
       "id": "imc-4",
@@ -165,7 +165,7 @@ window.DEFAULT_SITE_DATA = {
       "nameEn": "Shri Momin Arif",
       "roleMr": "मे. अल्फा फॅब्रीकेटर्स, धाराशिव",
       "roleEn": "M/s Alpha Fabricators, Dharashiv",
-      "contact": "8421404189"
+      "contact": "—"
     },
     {
       "id": "imc-6",
@@ -173,7 +173,7 @@ window.DEFAULT_SITE_DATA = {
       "nameEn": "Shri Swami V. M.",
       "roleMr": "सहा. अभियंता, म.रा.वि.कं. (MSEDCL), लोहारा",
       "roleEn": "Assistant Engineer, MSEDCL, Lohara",
-      "contact": "9960679523"
+      "contact": "—"
     },
     {
       "id": "imc-7",
@@ -181,7 +181,7 @@ window.DEFAULT_SITE_DATA = {
       "nameEn": "Shri Achdhane R. A.",
       "roleMr": "मे. भारत मेटल इंडस्ट्रीज, धाराशिव",
       "roleEn": "M/s Bharat Metal Industries, Dharashiv",
-      "contact": "9922929492"
+      "contact": "—"
     }
   ],
   "statutory": {
@@ -198,7 +198,7 @@ window.DEFAULT_SITE_DATA = {
         "roleEn": "First Appellate Authority (FAA)",
         "nameMr": "प्राचार्य — श्री. बिरादार एम. एस., शा. औ. प्र. सं. लोहारा",
         "nameEn": "Principal — Shri. Biradar M.S., Govt. ITI Lohara",
-        "contact": "7709283602 | iti.lohara@yahoo.in"
+        "contact": "iti.lohara@yahoo.in"
       }
     ],
     "antiRagging": [
@@ -207,7 +207,7 @@ window.DEFAULT_SITE_DATA = {
         "nameEn": "Shri. Biradar M.S. (Principal)",
         "roleMr": "अध्यक्ष, रॅगिंग विरोधी समिती",
         "roleEn": "Chairperson, Anti-Ragging Committee",
-        "contact": "7709283602"
+        "contact": "iti.lohara@yahoo.in"
       },
       {
         "nameMr": "गटनिदेशक / वरिष्ठ शिल्पनिदेशक",
@@ -237,7 +237,7 @@ window.DEFAULT_SITE_DATA = {
         "nameEn": "Shri. Biradar M.S. (Principal)",
         "roleMr": "संस्था प्रमुख / समन्वयक",
         "roleEn": "Head of Institute / Coordinator",
-        "contact": "7709283602"
+        "contact": "iti.lohara@yahoo.in"
       },
       {
         "nameMr": "गोपनीय तक्रार ईमेल",
